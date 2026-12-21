@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<title>Quiz 15 · IMRON testlari</title>
+<meta name="claude:search" content="O‘zbekcha test (quiz): maktabgacha ta’lim tashkiloti rahbarlari uchun 30 ta savol (hujjatlar iyerarxiyasi, STEAM, mediasavodxonlik, moliya va boshqaruv). Har bir savolga 1 daqiqa beriladi, javob bosilganda to‘g‘ri variant ko‘rsatiladi, oxirida umumiy natija chiqadi.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#f6f5f1;--card:#fff;--tx:#1f1f1d;--mu:#6b6a64;--bd:#dcdad2;--ac:#2f6fed;--ok:#1f8a4c;--okb:#e3f4ea;--no:#c23b3b;--nob:#fbe8e8;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1a1a18;--card:#262624;--tx:#ecebe6;--mu:#9a988f;--bd:#3d3c38;--ac:#6c9bff;--ok:#5fd08d;--okb:#1d3a2a;--no:#ff8585;--nob:#3f2323;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#1a1a18;--card:#262624;--tx:#ecebe6;--mu:#9a988f;--bd:#3d3c38;--ac:#6c9bff;--ok:#5fd08d;--okb:#1d3a2a;--no:#ff8585;--nob:#3f2323;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.w{max-width:720px;margin:0 auto;padding:16px}
+h1{font-size:20px;margin:8px 0 4px}
+.bar{height:6px;background:var(--bd);border-radius:3px;overflow:hidden;margin:10px 0}
+.bar i{display:block;height:100%;background:var(--ac);width:0;transition:width .2s}
+.mu{color:var(--mu);font-size:14px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:16px;margin-top:12px}
+.q{white-space:pre-line;margin:0 0 14px;font-weight:600}
+.o{display:flex;gap:10px;width:100%;text-align:left;background:var(--card);color:var(--tx);border:1px solid var(--bd);border-radius:10px;padding:12px;margin-top:8px;font:inherit;cursor:pointer}
+.o b{min-width:20px}
+.o.ok{background:var(--okb);border-color:var(--ok)}
+.o.no{background:var(--nob);border-color:var(--no)}
+.o:disabled{cursor:default;opacity:1}
+.btn{background:var(--ac);color:#fff;border:0;border-radius:10px;padding:12px 18px;font:inherit;font-weight:600;margin-top:14px;cursor:pointer;width:100%}
+.big{font-size:44px;font-weight:700;text-align:center;margin:10px 0}
+</style>
+</head>
+<body>
+<div class="w">
+<h1>Quiz 15 · IMRON testlari (1–30)</h1>
+<div class="mu" id="p"></div>
+<div class="mu" id="tm" style="font-weight:600"></div>
+<div class="bar"><i id="b"></i></div>
+<div id="app"></div>
+</div>
+<script>
+const Q=[
+{t:"Quyidagi hujjatlar iyerarxiyasida ta’lim tashkiloti faoliyatini bevosita tartibga solishda ustuvorlik ketma-ketligi qaysi javobda to‘g‘ri berilgan?",o:["Konstitutsiya, Prezident qarori, Qonun, Farmon", "Qonun, Konstitutsiya, Prezident qarori, VM qarori", "Qonun, Konstitutsiya, VM qarori, Prezident farmoni", "Konstitutsiya, Qonun, Prezident farmoni, VM qarori"],a:3},
+{t:"Bolalar STEAM loyihalarini yaratishda o‘zlari hal qilgan muammolar orqali “g‘alaba” va “quvonch”ni his etadi. Bu holat ularning shaxsiy rivojlanishiga qanday ta’sir ko‘rsatadi?",o:["Bolalarda kommunikatsiyani rivojlantiradi", "Bolalarda o‘ziga ishonchni shakllantiradi", "Bolalarning ijtimoiy bilimlarini mustahkamlaydi", "Bolalarda texnologiyaga qiziqishni oshiradi"],a:1},
+{t:"Mazkur holatda pedagogning ish tajribasi qaysi darajada ommalashtirish uchun hujjatlar tayyorlanganini aniqlang.",o:["Respublika miqyosida ommalashtirish", "Viloyat miqyosida ommalashtirish", "Tuman (shahar) miqyosida ommalashtirish", "MTT doirasida (ichki) ommalashtirish"],a:2},
+{t:"Davlat talablarining asosiy maqsadi nimadan iborat?",o:["Ta’lim tashkiloti faoliyatini pedagogik talablar asosida tashkil qilish", "Ma’naviy barkamol va intellektual rivojlangan shaxsni tarbiyalash", "Maktabgacha ta’lim tashkilotlarini infratuzilmasini tartiblash", "Maktabgacha yoshdagi bolalarni maktab ta’limiga tayyorlash"],a:3},
+{t:"Zamonaviy raqamli texnologiya tushunchasiga berilgan umumiy tavsifni toping.",o:["Elektron darsliklar va taqdimot fayllari bilan ishlash imkonini beruvchi sayt va ilovalar", "Kompyuterlar, telekommunikatsiya vositalari va qulay interfeysga ega bo‘lgan axborot texnologiyalar", "Axborotni saqlash, uzatish va arxivlash uchun yaratilgan har qanday raqamli qurilmalar", "Internet tarmog‘iga ulangan qurilmalar orqali ma’lumotlarni uzatish tizimi"],a:1},
+{t:"Moslashtiring:\n1. O‘zbekiston Respublikasining \"Ta’lim to‘g‘risida\"gi Qonuni\n2. Ish beruvchi (MTT rahbari)\n3. Kasaba uyushmasi qo‘mitasi\nA) Tashkilotda mehnat sharoitlarini yaratish va qonuniy boshqaruvni amalga oshirishga mas’ul tomon\nB) O‘quv-tarbiya jarayonida metodik ta’minotni tashkil etuvchi tuzilma\nC) Ta’lim sohasida faoliyat yurituvchi shaxslarning huquqiy holatini belgilab beruvchi asosiy normativ-huquqiy hujjat\nD) Xodimlar nomidan ish beruvchi bilan muzokaralar olib borish hamda mehnat huquqlarining amalga oshirilishini nazorat qiladi",o:["1-D, 2-C, 3-B", "1-A, 2-B, 3-D", "1-A, 2-D, 3-C", "1-C, 2-A, 3-D"],a:3},
+{t:"Moslashtiring:\n1. Mediasavodxonlik\n2. Mediakompetensiya\n3. Axborot savodxonligi\nA) Media orqali muloqot qilish, grafika va animatsiya effektlarini izlash va yuklash\nB) OAV orqali kelayotgan axborotni tushunish, baholash va undan ongli foydalanish qobiliyati\nC) Ma’lumotni qidirish, tahlil qilish va undan samarali foydalanish qobiliyati\nD) OAV bilan ishlash, media kontent yaratish va targ‘ib qilish qobiliyati",o:["1-B, 2-A, 3-D", "1-B, 2-D, 3-C", "1-C, 2-D, 3-B", "1-D, 2-B, 3-A"],a:1},
+{t:"Quyidagilardan qaysi biri vitamin yetishmovchiligining xos belgisi hisoblanadi?",o:["Sustlik, rangparlik, charchoq va ishtahaning pasayishi", "Tana vaznining ortishi va ishtahaning kuchayishi", "Ovqat hazm bo‘lishining tezlashuvi va uyquning chuqurlashuvi", "Mushak massasining tez ortishi va yuqori jismoniy faollik"],a:0},
+{t:"MELQO tizimini milliy darajada joriy etish bosqichlari bo‘yicha amalga oshiriladigan ishlar to‘g‘ri ketma-ketligini aniqlang:\n1. Milliy monitoring tizimini shakllantirish\n2. MTTda tajriba sinovlarini o‘tkazish\n3. Ota-onalarga MELQO tizimi bo‘yicha ma’lumot berish\n4. Xalqaro tizimni o‘rganish\n5. Maxsus trening va seminarlar o‘tkazish",o:["4, 2, 5, 1, 3", "2, 4, 1, 5, 3", "5, 4, 2, 3, 1", "4, 1, 2, 3, 5"],a:0},
+{t:"Tashkilot rahbari jamoada yuzaga kelayotgan muammolarni aniqlash uchun mavjud ma’lumotlarni tahlil qildi. Qaror qabul qilishda kuzatuv natijalari va oldingi tajriba asosida xulosalar chiqardi. Ushbu vaziyatda qaysi boshqaruv prinsipi qo‘llanilgan?",o:["Boshqaruvning ilmiy asoslanganligi", "Ma’lumotlarning to‘liqligi va haqqoniyligi", "Boshqaruvning tizimliligi va yagonaligi", "Yakka boshqaruv va jamoatchilik uyg‘unligi"],a:0},
+{t:"... ijtimoiy-psixologik va madaniy muhitda o‘z faoliyatini qisqa muddatda samarali yo‘lga qo‘ya oldi. Mazkur holat ma’naviyatning qaysi funksiyasi amaliyotda to‘g‘ri qo‘llanilganligini ifodalaydi?",o:["Tarbiyaviy funksiyasi", "Interaktiv funksiyasi", "Qadriyatlarga munosabat funksiyasi", "Ma’naviyatning adaptiv funksiyasi"],a:3},
+{t:"MTTda ta’lim-tarbiya, kadrlar, moliya va ovqatlantirish bo‘limlari har biri o‘ziga xos rejalar bilan umumiy\ntashkilot maqsadiga erishishga hissa qo‘shmoqda. Bunda qaysi strategiya mos keladi?",o:["Diversifikatsiyalashgan strategiya", "Funksional strategiya", "Mujassamlashtirilgan strategiya", "Maxsus strategiya"],a:2},
+{t:"Qaror qabul qilish bosqichlarini tavsiflar bilan to‘g‘ri moslashtiring.\n1. Qarorni shakllantirish\n2. Muammoni aniqlash\n3. Ijroni baholash va nazorat\nVariantlar:\nA) Vazifalarni taqsimlash va o‘zaro kelishuv asosida amalga oshirish\nB) To‘g‘ri va samarali amalga oshirilgan harakatlarning natijadorligini tahlil qilish\nC) Muammoni hal qiluvchi qaror variantlarini ishlab chiqish\nD) Axborotlarni yig‘ish, asosiy masalalarni tanlash va tahlil qilish",o:["1-A, 2-B, 3-D", "1-D, 2-A, 3-C", "1-C, 2-D, 3-B", "1-B, 2-C, 3-D"],a:2},
+{t:"Rahbar vakolatlarni uzatish orqali jamoa a’zolariga vazifalarini mustaqil bajarishga imkon berdi. Bunday yondashuv rahbar uchun qanday ijobiy natijalarga olib keladi?",o:["Strategik vazifalarga diqqatni qaratish", "Faoliyatni samarali markazlashtirish", "Tashqi hamkorlikni oshirish va ishni kamaytirish", "Jamoani to‘liq rivojlanishini nazorat qilish"],a:0},
+{t:"Xodim malaka oshirish kursida nazariy darslarni onlayn, amaliy mashg‘ulotlarni esa ish joyida bajaradi. Kurs dasturi to‘liq bajarilgach, kredit ballar beriladi. Bu qanday ta’lim shakli hisoblanadi?",o:["Mustaqil ta’lim", "Masofaviy ta’lim", "Dual ta’lim", "Ishlab chiqarishdan ajralmagan ta’lim"],a:2},
+{t:"Tashkilotda qaror qabul qilindi, ammo uning ijrosi uchun aniq muddat belgilangan bo‘lsa-da, bo‘limlar o‘z vaqtida ijroviy harakatga kelmadi va ishlar bir maromda olib borilmadi. Natijada qarorni amalga oshirish jarayonida kelishmovchiliklar yuzaga keldi va bajarish jarayoni sustlashdi. Ushbu holatda boshqaruv qarorining qaysi funksiyasida kamchilik mavjud?",o:["Tashkiliy jihatda noaniqlik bo‘lgan", "Nazorat amalga oshirilmagan", "Muvofiqlashtirish xato bo‘lgan", "Yo‘naltiruvchi funksiya buzilgan"],a:2},
+{t:"Gigiyena turlarini ularning asosiy yo‘nalishlari bilan to‘g‘ri moslashtiring.\n1. Umumiy gigiyena\n2. Bolalar gigiyenasi\n3. Jismoniy tarbiya gigiyenasi\nVariantlar:\nA) bolalarning sog‘lom o‘sishini, ularni kasalliklardan himoya qilishni ko‘zlaydi\nB) jismoniy yuklamalarning xavfsiz va foydali bo‘lishini ta’minlab, chiniqish samaradorligini oshiradi\nC) tashqi muhit omillarining inson salomatligiga ta’sirini o‘rganadi\nD) sport bilan shug‘ullanuvchilarga sanitariya-gigiyena sharoitlarini yaratish orqali sog‘lomlashtirishni ta’minlaydi",o:["1-C, 2-D, 3-A", "1-A, 2-C, 3-D", "1-C, 2-A, 3-B", "1-D, 2-B, 3-C"],a:2},
+{t:"Hamkorlikni yo‘lga qo‘yishda kelishuv hujjatining asosiy vazifasi nimadan iborat?",o:["Joriy faoliyat va aniq ishlarni muvofiqlashtirish", "Moliyaviy javobgarlikni to‘liq rasmiylashtirish", "Uzoq muddatli strategiyani belgilash", "Xodimlar mehnat munosabatlarini tartibga solish"],a:0},
+{t:"MTT direktori jamoa bilan muloqotda so‘z tanlash, pauza va urg‘udan samarali foydalanadi, xodimlarning fikrlarini tinglab, ularga munosabat bildiradi. Natijada jamoada o‘zaro tushunish va hamkorlik kuchayadi. Ushbu vaziyatda direktor qaysi ko‘nikmadan samarali foydalangan?",o:["Rasmiy-huquqiy nutq orqali muloqot ko‘nikmasi", "Kommunikativ muloqotni tashkil etish ko‘nikmasi", "Monologik nazorat va talabchanlik ko‘nikmasi", "Noverbal kommunikatsiya qilish ko‘nikmasi"],a:1},
+{t:"Quyida keltirilgan xarajat turlari bilan ularga mos ravishda belgilangan normativ miqdorlarini to‘g‘ri moslashtiring:\n1. Transport xarajatlari (chipta bo‘lmaganda, har bir kilometr uchun)\n2. Turar joy xarajatlari (bir kunlik)\n3. Jami kundalik xarajatlar (ovqatlanish uchun)\nVariantlar:\nA) BHMning 0,35 koeffitsiyentidan oshmasligi lozim\nB) BHMning 0,1 foizi miqdorida to‘lanadi\nC) BHMning 2 baravari miqdorida to‘lanadi\nD) BHMning 1,5 baravaridan oshmasligi kerak",o:["1-B, 2-D, 3-A", "1-A, 2-C, 3-B", "1-C, 2-B, 3-A", "1-D, 2-A, 3-C"],a:0},
+{t:"Self-menejment zanjirining to‘g‘ri ketma-ketligini aniqlang:\n1. Natijalarni tahlil qilish\n2. Vazifalarni belgilash\n3. Maqsad qo‘yish\n4. Harakatlarni amalga oshirish\n5. Resurslarni aniqlash",o:["5, 2, 3, 4, 1", "3, 2, 5, 1, 4", "3, 5, 2, 4, 1", "2, 4, 3, 5, 1"],a:2},
+{t:"Tegishli modda bo‘yicha joriy yil uchun mablag‘ rejalashtirilmagani aniqlandi. MTT direktori ushbu xarajatni amalga oshirish uchun qaysi hujjatga tegishli o‘zgartirish kiritishi lozim?",o:["Xarajatlar moddasiga", "Xarajatlar smetasiga", "Budjet hisobi standartiga", "Moliyaviy hisobotga"],a:1},
+{t:"Mashg‘ulot faoliyatlarini ular rivojlantiradigan sohalar bilan to‘g‘ri moslashtiring:\n1. Qo‘lni uzmasdan nuqta-chiziqchalarni birlashtirib rasm chizish\n2. Sabr-toqatli bo‘lish, topshiriqqa mas’uliyat bilan yondashish\n3. Predmetlarni rangi va shakliga qarab guruhlarga ajratish\nVariantlar:\nA) Jismoniy rivojlanish\nB) Ijodiy rivojlanish\nC) Intellektual rivojlanish\nD) Ijtimoiy-hissiy rivojlanish",o:["1–D, 2–B, 3–C", "1–B, 2–C, 3–D", "1–A, 2–D, 3–C", "1–A, 2–C, 3–B"],a:2},
+{t:"KPI ishlab chiqish prinsiplarini ularning tavsiflari bilan moslashtiring:\n1. Aniq va o‘lchanadigan ko‘rsatkichlar\n2. Maqsadga yo‘nalganlik\nVariantlar:\nA) KPI tashkilotning ustuvor vazifalari va strategik yo‘nalishlari bilan bog‘liq bo‘lishi lozim\nB) Har bir xodimning shaxsiy hissasi va jamoaviy ishlarning samarasi baholanishi kerak\nC) KPI indikatorlari raqamlar, muddatlar yoki natija mezonlari orqali baholanadigan bo‘lishi kerak",o:["1-B, 2-C", "1-C, 2-A", "1-A, 2-C", "1-A, 2-B"],a:1},
+{t:"Tarbiyaviy muhit tamoyillarini ularning asosiy tavsifi bilan moslashtiring:\n1. Emotsional qo‘llab-quvvatlash\n2. Shaxsiy yondashuv\n3. Kreativ va o‘yinni qo‘llab-quvvatlash\nVariantlar:\nA) bolaning individual xususiyatlarini hisobga olgan holda, unga mos yondashuvni tanlash\nB) ta’lim jarayonida bolalarga ko‘proq savol berish va mustaqil qaror qabul qilishga undash\nC) bola o‘zini qulay va tinch his qiladigan, samimiy va tushunishga asoslangan muhitni yaratish\nD) o‘yin orqali o‘rganishni rag‘batlantiruvchi ijodiy faoliyatlar uchun sharoit yaratish",o:["1-C, 2-A, 3-D", "1-D, 2-A, 3-C", "1-C, 2-B, 3-A", "1-B, 2-A, 3-D"],a:0},
+{t:"MTTda 28 nafar pedagog va 18 nafar texnik xodim faoliyat yuritadi. So‘nggi 8 oy davomida tashkilotda yangi o‘quv-metodik talablar, ichki monitoring tizimi va hisobot yuritishning elektron shakli joriy etildi. Direktor bu jarayonni tez va sifatli amalga oshirish maqsadida boshqaruvda qat’iy nazorat va markazlashgan qaror qabul qilish uslubini tanladi.\nHar haftalik yig‘ilishlarda direktor topshiriqlarni aniq va izchil belgilab beradi. Qarorlar puxta tayyorlangan bo‘lib, hujjatlashtirilgan. Tashkilotda tashkiliy tartib saqlangan, intizomiy buzilishlar kamaygan.\nBiroq so‘nggi uch oy davomida quyidagi holatlar kuzatildi: tajribali pedagoglar tashabbus ko‘rsatishni kamaytirdi, yosh mutaxassislar ko‘rsatmalar ko‘pligidan ustuvor vazifani ajratishda qiynalmoqda, xodimlar o‘rtasida “bizdan faqat ijro talab qilinadi” degan fikr shakllangan, norasmiy kichik guruhlar paydo bo‘lgan, nizolar kamaygan, lekin norozilik norasmiy suhbatlarda kuchaygan, ish unumdorligi qoniqarli, biroq ichki tashabbus va ijodkorlik pasaygan.\nSavol: Mazkur vaziyatda MTT direktori qaysi boshqaruv prinsipini ustuvor ravishda qayta ko‘rib chiqishi va amaliyotga chuqur joriy etishi eng psixologik asoslangan yechim hisoblanadi?",o:["Boshqaruvning ilmiy asoslanganligi prinsipini joriy etish", "Markaz va hudud uyg‘unligi prinsipini kuchaytirish", "Boshqaruvning tizimliligi va yagonaligi prinsipini qayta tiklash", "Yakka boshqaruv va jamoatchilik uyg‘unligi prinsipini qayta tiklash"],a:3},
+{t:"“G‘uncha” maktabgacha ta’lim tashkiloti rahbariyati moliyaviy faoliyatining auditi davomida quyidagi kamchiliklar aniqlandi: Oylik hisobotlar oy yakunidan keyingi oyning 10-kunida, choraklik hisobotlar esa belgilangan sanalardan kechroq topshirilgan.\nHisobotlar elektron raqamli imzodan (ERI) foydalanmasdan, UzASBO axborot tizimiga emas, qog‘oz shaklida taqdim etilgan.\nTa’minotchi bilan tuzilgan xo‘jalik shartnomasida muammolar yuzaga kelgan, avans miqdori 30% bo‘lishi kerak bo‘lsa-da, faqat 20% to‘langan, natijada davlat xaridlari bo‘yicha 0,15% jarima qo‘llanilgan.\nSavol: Tashkilot rahbari yuqoridagi kamchiliklarni bartaraf etish uchun qanday boshqaruv qarorlarini va qonuniy chora-tadbirlarni qo‘llashi lozim?",o:["Hisobotlarni muddatida, UzASBO orqali ERI bilan topshirish, rasmiy talab (da’vo) tayyorlash va jarimalarni dalillar, tushuntirishlar bilan bartaraf etish", "Hisobot muddatlarini 5 kun kechiktirishga ruxsat berish, ERI faqat yillik hisobotlarda majburiy, avans to‘lovlarini o‘z holatida qoldirish", "Hisobotlarni belgilangan muddatlarda UzASBO orqali ERI bilan topshirish, avans to‘lovlarni bekor qilish, nizolarni o‘zaro kelishuv bilan hal etish"],a:0},
+{t:"Yakuniy diagnostika natijalariga ko‘ra, bolalarning bilishi hamda ijtimoiy-emotsional ko‘nikmalari umumiy hisobda qo‘yilgan standart me’yorlariga mos keladi.\nBiroq guruhlarda o‘quv-tarbiya faoliyatini bevosita kuzatish jarayonida tarbiyachilarning guruh xonalaridagi amaliy ishi faoliyatida kamchiliklar aniqlandi. Pedagoglarning kundalik mashg‘ulotlarga o‘quv-metodik jihatdan tayyorgarligi sust bo‘lib, darslar doimiy ravishda bir xil andozada, zamonaviy interaktiv yondashuvlarsiz va quruq ma’ruza shaklida tashkil etilmoqda.\nNatijada xodimlarning rasmiy rejalarni qog‘ozda bajarish darajasi yuqori bo‘lsa-da, bevosita guruh xonasidagi jonli ta’lim-tarbiya berish mahorati va ish unumdorligi pastligicha qolmoqda. Rahbariyat amaldagi baholash mezonlari pedagogik mahoratni real aks ettirmayapti degan xulosaga keldi.\nSavol: Mazkur vaziyatda xodimlar faoliyatini baholashda qaysi KPI yo‘nalishini ustuvor kuchaytirish maqsadga muvofiq?",o:["Ijtimoiy hamkorlik va kommunikatsiya ko‘rsatkichlarini", "Tarbiyachilarning samaradorlik ko‘rsatkichlarini (amaliy jarayon va mahorat samaradorligi)", "Ta’lim sifatiga bog‘liq yakuniy natija ko‘rsatkichlarini", "Ish jarayoniga bog‘liq intizom ko‘rsatkichlarini"],a:1},
+{t:"“Qaldirg‘och” nomli 33-sonli maktabgacha ta’lim tashkilotida so‘nggi yarim yillik monitoring natijalari muayyan muammolarni ko‘rsatdi. Ayrim guruh xonalarida foydalanilayotgan stollar va stullar bolalarning yosh va jismoniy xususiyatlariga to‘liq mos emasligi aniqlandi. Bolalar mashg‘ulot davomida tez-tez holatini o‘zgartirishga majbur bo‘layotgani, ba’zilarida esa noto‘g‘ri o‘tirish odatlari shakllanayotgani kuzatildi.\nBundan tashqari, shamollatish tizimi yetarli darajada ishlamasligi sababli xonalarda dimlik yuzaga kelmoqda. Tabiiy yorug‘lik yetishmaydigan guruhlarda sun’iy yoritish ham me’yoriy talablarga mos emas. So‘nggi oylar davomida mavsumiy kasalliklar ko‘paygani, ayrim bolalarda tez charchash va diqqat susayishi holatlari qayd etildi.\nPedagoglar mashg‘ulot sifatini oshirishga intilayotgan bo‘lsalar-da, bir qancha qiyinchiliklarga duch kelmoqdalar. Rahbariyat vaziyatni tahlil qilib, ustuvor boshqaruv yo‘nalishini aniqlashi zarur.\nSavol: Mazkur vaziyatda rahbariyat faoliyatining ustuvor yo‘nalishi qaysi bo‘lishi kerak?",o:["Ta’lim muhitining xavfsizligi va qulayligini ta’minlash", "Ta’lim muhitiga texnologiyalar va raqamli vositalarni joriy etish", "Jismoniy va ijtimoiy rivojlanish uchun sharoit yaratish", "Pedagoglarni zamonaviy ta’lim metodlari bo‘yicha o‘qitish"],a:0},
+{t:"312-sonli maktabgacha ta’lim tashkilotida pedagogik monitoring jarayonida katta va tayyorlov guruhlari tarbiyalanuvchilarining kundalik o‘yinlarda faqat xorijiy virtual obrazlarga taqlid qilishi, o‘z ona tili, milliy urf-odatlari va buyuk ajdodlar merosiga esa begonalashib (loqayd bo‘lib) borayotgani aniqlandi. Ota-onalar bilan suhbatda ham oilalarda milliy qadriyatlardan ko‘ra g‘arb va sharq mamlakatlari turmush tarziga havas qilish ruhiyati ustunligi ma’lum bo‘ldi.\nMuassasa rahbariyati bolalarda birinchi navbatda o‘zining qaysi xalq va madaniyat vakili ekanligini chuqur his qildirish hamda milliy madaniy merosga nisbatan faxrlanish tuyg‘usini uyg‘otish orqali ushbu inqirozni bartaraf etishga qaror qildi.\nSavol: “Uzluksiz ma’naviy tarbiya konsepsiyasi”ga ko‘ra, bolalarda o‘z milliy madaniy-tarixiy ildizlariga daxldorlik hissini uyg‘otish va ularni o‘z millati bilan faxrlanishga o‘rgatish uchun ushbu vaziyatda qaysi yo‘nalish eng ustuvor mezon etib belgilanishi shart?",o:["Bolalarda vatanparvarlik tuyg‘usini rivojlantirish", "O‘zlikni anglash va milliy g‘ururni shakllantirish", "Axloqiy tamoyillarni singdirish", "Ma’naviy immunitetni oshirish"],a:1}
+];
+const L="ABCD",app=document.getElementById("app"),P=document.getElementById("p"),B=document.getElementById("b");
+const SEC=60,TM=document.getElementById("tm");let tid=null,left=SEC,i=0,s=0,done=false;
+function fmt(x){x=Math.max(x,0);return String(Math.floor(x/60)).padStart(2,"0")+":"+String(x%60).padStart(2,"0")}
+function drawT(){TM.textContent="⏱ "+fmt(left);TM.style.color=left<=10?"var(--no)":"";}
+function startQ(c){clearInterval(tid);left=SEC;drawT();tid=setInterval(()=>{left--;drawT();if(left<=0){clearInterval(tid);pick(-1,c);}},1000);}
+function show(){
+ P.textContent=(i+1)+" / "+Q.length+" · To‘g‘ri: "+s;
+ B.style.width=(i/Q.length*100)+"%";
+ const q=Q[i];done=false;
+ app.innerHTML="";
+ const c=document.createElement("div");c.className="card";
+ const h=document.createElement("p");h.className="q";h.textContent=(i+1)+". "+q.t;c.appendChild(h);
+ q.o.forEach((x,k)=>{
+  const b=document.createElement("button");b.className="o";
+  b.innerHTML="<b>"+L[k]+"</b><span></span>";b.lastChild.textContent=x;
+  b.onclick=()=>pick(k,c);c.appendChild(b);
+ });
+ app.appendChild(c);
+ startQ(c);
+ window.scrollTo(0,0);
+}
+function pick(k,c){
+ if(done)return;done=true;clearInterval(tid);
+ const q=Q[i],bs=c.querySelectorAll(".o");
+ bs.forEach((b,j)=>{b.disabled=true;if(j===q.a)b.classList.add("ok");});
+ if(k===q.a){s++;}else if(k>=0){bs[k].classList.add("no");}else{const w=document.createElement("div");w.className="mu";w.style.marginTop="10px";w.textContent="Vaqt tugadi";c.appendChild(w);}
+ P.textContent=(i+1)+" / "+Q.length+" · To‘g‘ri: "+s;
+ const n=document.createElement("button");n.className="btn";
+ n.textContent=i+1<Q.length?"Keyingi savol":"Natijani ko‘rish";
+ n.onclick=()=>{i++;i<Q.length?show():end();};
+ c.appendChild(n);
+}
+function end(){clearInterval(tid);TM.textContent="";
+ B.style.width="100%";P.textContent="Tugadi";
+ app.innerHTML='<div class="card"><div class="mu" style="text-align:center">Sizning natijangiz</div><div class="big">'+s+' / '+Q.length+'</div><div class="mu" style="text-align:center">'+Math.round(s/Q.length*100)+'% to‘g‘ri javob</div><button class="btn" id="r">Qaytadan boshlash</button></div>';
+ document.getElementById("r").onclick=()=>{i=0;s=0;show();};
+}
+show();
+</script>
+</body>
+</html>
